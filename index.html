@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS UMKM - Sistem Kasir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cash-register"></i> POS UMKM</h1>
+            <div class="header-info">
+                <span id="current-date"></span>
+                <span id="current-time"></span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar untuk produk -->
+            <aside class="sidebar">
+                <div class="search-box">
+                    <input type="text" id="search-product" placeholder="Cari produk...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="category-filter">
+                    <button class="category-btn active" data-category="all">Semua</button>
+                    <button class="category-btn" data-category="makanan">Makanan</button>
+                    <button class="category-btn" data-category="minuman">Minuman</button>
+                </div>
+                
+                <div class="product-list" id="product-list">
+                    <!-- Daftar produk akan dimuat di sini -->
+                </div>
+            </aside>
+
+            <!-- Area utama untuk transaksi -->
+            <main class="transaction-area">
+                <div class="transaction-header">
+                    <h2>Transaksi Aktif</h2>
+                    <div class="transaction-controls">
+                        <button id="new-transaction" class="btn btn-primary">
+                            <i class="fas fa-receipt"></i> Transaksi Baru
+                        </button>
+                        <button id="save-transaction" class="btn btn-success">
+                            <i class="fas fa-save"></i> Simpan Transaksi
+                        </button>
+                    </div>
+                </div>
+
+                <div class="customer-info">
+                    <select id="customer-select">
+                        <option value="">Pilih Pelanggan</option>
+                    </select>
+                    <button id="add-customer" class="btn btn-secondary">
+                        <i class="fas fa-user-plus"></i> Pelanggan Baru
+                    </button>
+                </div>
+
+                <div class="cart-container">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>Harga</th>
+                                <th>Jumlah</th>
+                                <th>Subtotal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-items">
+                            <!-- Item keranjang akan dimuat di sini -->
+                        </tbody>
+                    </table>
+                    <div class="cart-empty" id="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Keranjang belanja kosong</p>
+                    </div>
+                </div>
+
+                <div class="transaction-summary">
+                    <div class="summary-item">
+                        <span>Total Item:</span>
+                        <span id="total-items">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Harga:</span>
+                        <span id="total-price">Rp 0</span>
+                    </div>
+                    <div class="summary-item discount">
+                        <span>Diskon:</span>
+                        <div class="discount-control">
+                            <input type="number" id="discount" min="0" max="100" value="0">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Bayar:</span>
+                        <span id="total-payment">Rp 0</span>
+                    </div>
+                    <div class="payment-controls">
+                        <input type="number" id="payment-amount" placeholder="Jumlah Bayar">
+                        <button id="process-payment" class="btn btn-primary">Proses Pembayaran</button>
+                    </div>
+                    <div class="change-amount" id="change-amount">
+                        Kembalian: <span id="change">Rp 0</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal untuk tambah pelanggan -->
+    <div id="customer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Pelanggan Baru</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="customer-form">
+                    <div class="form-group">
+                        <label for="customer-name">Nama Pelanggan</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">Alamat</label>
+                        <textarea id="customer-address" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Nomor Telepon</label>
+                        <input type="text" id="customer-phone">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-customer">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk struk -->
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content receipt">
+            <div class="modal-header">
+                <h3>Struk Pembayaran</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="receipt-content" id="receipt-content">
+                    <!-- Konten struk akan dimuat di sini -->
+                </div>
+                <div class="receipt-actions">
+                    <button class="btn btn-primary" id="print-receipt">
+                        <i class="fas fa-print"></i> Cetak Struk
+                    </button>
+                    <button class="btn btn-secondary" id="close-receipt">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
